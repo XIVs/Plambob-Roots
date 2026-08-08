@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Sims 4 Dynasty Tracker</title>
+  <!-- Telegram Web App SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Tailwind CSS для быстрых и красивых стилей -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[var(--tg-theme-bg-color,#121212)] text-[var(--tg-theme-text-color,#ffffff)] p-4 font-sans">
+
+  <header class="flex justify-between items-center mb-6 border-b border-gray-700 pb-3">
+    <h1 class="text-xl font-bold text-green-400">📜 Династия Гот</h1>
+    <span id="gen-count" class="text-xs bg-green-900 text-green-200 px-2 py-1 rounded">1 Поколение</span>
+  </header>
+
+  <!-- Список симов -->
+  <main id="tree-container" class="space-y-4">
+    <!-- Карточки будут генерироваться динамически -->
+  </main>
+
+  <script>
+    // Инициализация Telegram WebApp
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // Разворачивает приложение на весь экран
+
+    // Данные о симах династии
+    const dynastyData = [
+      {
+        id: 1,
+        name: "Белла Гот",
+        generation: 1,
+        trait: "Хранительница очага",
+        status: "Основатель",
+        avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=Bella"
+      },
+      {
+        id: 2,
+        name: "Мортимер Гот",
+        generation: 1,
+        trait: "Книжный червь",
+        status: "Супруг",
+        avatar: "https://api.dicebear.com/7.x/bottts/svg?seed=Mortimer"
+      }
+    ];
+
+    function renderDynasty() {
+      const container = document.getElementById('tree-container');
+      container.innerHTML = dynastyData.map(sim => `
+        <div class="p-4 rounded-xl bg-[var(--tg-theme-secondary-bg-color,#1e1e1e)] shadow-md flex items-center space-x-4 border border-gray-800">
+          <img src="${sim.avatar}" alt="${sim.name}" class="w-14 h-14 rounded-full border-2 border-green-400">
+          <div class="flex-1">
+            <h2 class="font-bold text-lg">${sim.name}</h2>
+            <p class="text-xs opacity-75">Черта: ${sim.trait}</p>
+            <span class="inline-block mt-1 text-[10px] bg-gray-700 px-2 py-0.5 rounded text-gray-300">${sim.status}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    renderDynasty();
+  </script>
+</body>
+</html>
